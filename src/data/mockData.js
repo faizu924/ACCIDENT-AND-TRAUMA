@@ -1,17 +1,6 @@
 import { formatShortDate, formatTimeOffset } from '../utils/dateHelpers';
-import type {
-  AdmissionRecord,
-  BedAreaStatus,
-  EmergencySurgeryItem,
-  ERQueueItem,
-  InvestigationOrder,
-  OperatingTheatre,
-  PatientRecord,
-  ScheduledInvestigation,
-  WardBedStatus,
-} from '../types/hospital';
 
-export const INITIAL_ER_QUEUE: ERQueueItem[] = [
+export const INITIAL_ER_QUEUE = [
   {
     id: '1',
     erNumber: 'ER1024',
@@ -69,13 +58,13 @@ export const INITIAL_ER_QUEUE: ERQueueItem[] = [
   },
 ];
 
-export const INITIAL_BED_AREAS: BedAreaStatus[] = [
+export const INITIAL_BED_AREAS = [
   { area: 'Resuscitation Bay', totalBeds: 4, occupied: 3, available: 1 },
   { area: 'Trauma Ward', totalBeds: 20, occupied: 14, available: 6 },
   { area: 'ICU (Trauma)', totalBeds: 10, occupied: 6, available: 4 },
 ];
 
-export const INITIAL_EMERGENCY_SURGERIES: EmergencySurgeryItem[] = [
+export const INITIAL_EMERGENCY_SURGERIES = [
   {
     id: 'es-1',
     time: '11:00 AM',
@@ -105,7 +94,7 @@ export const INITIAL_EMERGENCY_SURGERIES: EmergencySurgeryItem[] = [
   },
 ];
 
-export const INITIAL_PATIENTS: PatientRecord[] = [
+export const INITIAL_PATIENTS = [
   {
     id: 'BLH20101',
     name: 'Vikram Desai',
@@ -183,7 +172,7 @@ export const INITIAL_PATIENTS: PatientRecord[] = [
   },
 ];
 
-export const INITIAL_INVESTIGATIONS: InvestigationOrder[] = [
+export const INITIAL_INVESTIGATIONS = [
   {
     id: 'INV3011',
     patientName: 'Siddharth Rao',
@@ -246,13 +235,13 @@ export const INITIAL_INVESTIGATIONS: InvestigationOrder[] = [
   },
 ];
 
-export const INITIAL_INVESTIGATION_SCHEDULE: ScheduledInvestigation[] = [
+export const INITIAL_INVESTIGATION_SCHEDULE = [
   { time: '10:30 AM', test: 'MRI – Lumbar Spine', patientId: 'BLH30114', status: 'In Progress' },
   { time: '11:00 AM', test: 'CT – Head', patientId: 'BLH30111', status: 'Scheduled' },
   { time: '11:30 AM', test: 'X-Ray – Pelvis', patientId: 'BLH30112', status: 'Pending' },
 ];
 
-export const INITIAL_PROCEDURES_SCHEDULE: EmergencySurgeryItem[] = [
+export const INITIAL_PROCEDURES_SCHEDULE = [
   {
     id: 'pr-1',
     time: '09:00 AM',
@@ -291,7 +280,7 @@ export const INITIAL_PROCEDURES_SCHEDULE: EmergencySurgeryItem[] = [
   },
 ];
 
-export const INITIAL_OT_STATUS: OperatingTheatre[] = [
+export const INITIAL_OT_STATUS = [
   {
     id: 'OT-1',
     name: 'OT-1',
@@ -318,7 +307,7 @@ export const INITIAL_OT_STATUS: OperatingTheatre[] = [
   },
 ];
 
-export const INITIAL_ADMISSIONS: AdmissionRecord[] = [
+export const INITIAL_ADMISSIONS = [
   {
     admissionNo: 'ADM40211',
     patientName: 'Suresh Babu',
@@ -371,7 +360,7 @@ export const INITIAL_ADMISSIONS: AdmissionRecord[] = [
   },
 ];
 
-export const WARD_BED_STATUS: WardBedStatus[] = [
+export const WARD_BED_STATUS = [
   { ward: 'General Medicine', occupied: 18, total: 28, color: 'emerald' },
   { ward: 'General Surgery', occupied: 12, total: 20, color: 'sky' },
   { ward: 'Orthopedics', occupied: 10, total: 16, color: 'teal' },

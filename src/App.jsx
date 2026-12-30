@@ -18,16 +18,8 @@ import { PatientEMRPage } from './pages/PatientEMRPage';
 import { PatientsPage } from './pages/PatientsPage';
 import { ProceduresPage } from './pages/ProceduresPage';
 import { ReportsPage } from './pages/ReportsPage';
-import type {
-  AdmissionRecord,
-  EmergencySurgeryItem,
-  ERQueueItem,
-  InvestigationOrder,
-  NavPage,
-  PatientRecord,
-} from './types/hospital';
 
-const PAGE_LABELS: Record<NavPage, string> = {
+const PAGE_LABELS = {
   dashboard: 'Back to Dashboard',
   'er-triage': 'Back to ER / Triage',
   patients: 'Back to Patients',
@@ -37,7 +29,7 @@ const PAGE_LABELS: Record<NavPage, string> = {
   reports: 'Back to Reports',
 };
 
-const VALID_PAGES: NavPage[] = [
+const VALID_PAGES = [
   'dashboard',
   'er-triage',
   'patients',
@@ -47,35 +39,35 @@ const VALID_PAGES: NavPage[] = [
   'reports',
 ];
 
-function parseRoute(pathname: string): { page: NavPage; emrId: string | null } {
+function parseRoute(pathname) {
   const clean = pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
   if (!clean) return { page: 'dashboard', emrId: null };
   if (clean.startsWith('emr/')) {
     const id = clean.slice(4);
     return { page: 'patients', emrId: id || null };
   }
-  if ((VALID_PAGES as string[]).includes(clean)) {
-    return { page: clean as NavPage, emrId: null };
+  if ((VALID_PAGES).includes(clean)) {
+    return { page: clean, emrId: null };
   }
   return { page: 'dashboard', emrId: null };
 }
 
 export function App() {
-  const [activePage, setActivePage] = useState<NavPage>(() => {
+  const [activePage, setActivePage] = useState(() => {
     return parseRoute(window.location.pathname).page;
   });
-  const [selectedEmrPatient, setSelectedEmrPatient] = useState<PatientRecord | null>(() => {
+  const [selectedEmrPatient, setSelectedEmrPatient] = useState(() => {
     const { emrId } = parseRoute(window.location.pathname);
     if (!emrId) return null;
     return INITIAL_PATIENTS.find((p) => p.id.toLowerCase() === emrId.toLowerCase()) ?? null;
   });
 
-  const [erQueue, setErQueue] = useState<ERQueueItem[]>(INITIAL_ER_QUEUE);
-  const [patients, setPatients] = useState<PatientRecord[]>(INITIAL_PATIENTS);
+  const [erQueue, setErQueue] = useState(INITIAL_ER_QUEUE);
+  const [patients, setPatients] = useState(INITIAL_PATIENTS);
   const [investigations, setInvestigations] =
-    useState<InvestigationOrder[]>(INITIAL_INVESTIGATIONS);
-  const [procedures, setProcedures] = useState<EmergencySurgeryItem[]>(INITIAL_PROCEDURES_SCHEDULE);
-  const [admissions, setAdmissions] = useState<AdmissionRecord[]>(INITIAL_ADMISSIONS);
+    useState(INITIAL_INVESTIGATIONS);
+  const [procedures, setProcedures] = useState(INITIAL_PROCEDURES_SCHEDULE);
+  const [admissions, setAdmissions] = useState(INITIAL_ADMISSIONS);
 
   // Normalize root "/" to "/dashboard" and handle browser Back/Forward
   useEffect(() => {
@@ -100,7 +92,7 @@ export function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, [patients]);
 
-  const handleNavigate = (page: NavPage) => {
+  const handleNavigate = (page) => {
     setSelectedEmrPatient(null);
     setActivePage(page);
     const targetPath = `/${page}`;
@@ -110,14 +102,14 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleOpenPatientEMR = (nameOrId: string, fallback?: Partial<PatientRecord>) => {
+  const handleOpenPatientEMR = (nameOrId, fallback) => {
     const needle = nameOrId.trim().toLowerCase();
     const firstWord = needle.split(' ')[0];
     const found =
       patients.find((p) => p.id.toLowerCase() === needle || p.name.toLowerCase() === needle) ??
       patients.find((p) => p.name.toLowerCase().startsWith(firstWord));
 
-    const record: PatientRecord = found ?? {
+    const record = found ?? {
       id: fallback?.id ?? 'BLH10499',
       name: fallback?.name ?? nameOrId,
       age: fallback?.age ?? 32,

@@ -11,7 +11,7 @@ import {
   FileText,
   FlaskConical,
   Heart,
-  Image as ImageIcon,
+  Image,
   MessageSquare,
   Mic,
   Pill,
@@ -25,34 +25,19 @@ import {
   User,
   X,
 } from 'lucide-react';
-import { getPatientEMRProfile, type EmrAlertItem } from '../data/patientEmrData';
+import { getPatientEMRProfile } from '../data/patientEmrData';
 import { inferScanKind, ScanImageViewer, ScanSvgGraphic } from '../components/ScanImageViewer';
 import { formatDayMonth, formatDotDate, formatShortDate } from '../utils/dateHelpers';
-import type { PatientRecord } from '../types/hospital';
 
-interface PatientEMRPageProps {
-  patient: PatientRecord;
-  backLabel: string;
-  onBack: () => void;
-}
 
-type EmrModalType =
-  | null
-  | 'vitals'
-  | 'lab'
-  | 'prescription'
-  | 'visit-summary'
-  | 'alerts'
-  | 'radiology'
-  | 'consultation';
 
-export const PatientEMRPage: React.FC<PatientEMRPageProps> = ({
+export const PatientEMRPage = ({
   patient,
   backLabel,
   onBack,
 }) => {
   const profile = useMemo(() => getPatientEMRProfile(patient), [patient]);
-  const [activeModal, setActiveModal] = useState<EmrModalType>(null);
+  const [activeModal, setActiveModal] = useState(null);
 
   // Today's Consultation Form Modal state (seeded from patient's own profile)
   const [consultBp, setConsultBp] = useState(profile.bp);
@@ -75,16 +60,16 @@ export const PatientEMRPage: React.FC<PatientEMRPageProps> = ({
   const [consultNextVisit, setConsultNextVisit] = useState(
     `${profile.nextAppointment.date} • ${profile.nextAppointment.detail}`
   );
-  const [consultLabChecks, setConsultLabChecks] = useState<Record<string, boolean>>({
+  const [consultLabChecks, setConsultLabChecks] = useState({
     [profile.labParams[0]?.name ?? 'CBC']: true,
     [profile.labParams[1]?.name ?? 'Metabolic Panel']: true,
     'Blood Crossmatch': false,
   });
-  const [consultRadChecks, setConsultRadChecks] = useState<Record<string, boolean>>({
+  const [consultRadChecks, setConsultRadChecks] = useState({
     [profile.radiologyStudies[0]?.name ?? 'X-Ray']: true,
     'Ultrasound (FAST)': false,
   });
-  const [consultVacChecks, setConsultVacChecks] = useState<Record<string, boolean>>({
+  const [consultVacChecks, setConsultVacChecks] = useState({
     'Tetanus Toxoid (TT)': true,
     'DVT Prophylaxis': true,
     'IV Analgesia Cover': false,
@@ -92,30 +77,30 @@ export const PatientEMRPage: React.FC<PatientEMRPageProps> = ({
   const [consultSavedToast, setConsultSavedToast] = useState(false);
 
   // Radiology Modal state
-  const [radPeriod, setRadPeriod] = useState<'Previous' | 'Present'>('Present');
-  const [radFilter, setRadFilter] = useState<'All' | 'Abnormal' | 'Normal'>('All');
+  const [radPeriod, setRadPeriod] = useState('Present');
+  const [radFilter, setRadFilter] = useState('All');
   const [activeScanIdx, setActiveScanIdx] = useState(0);
 
   // Vitals Modal state
-  const [vitalsPeriod, setVitalsPeriod] = useState<'Previous' | 'Present'>('Present');
-  const [vitalsFilter, setVitalsFilter] = useState<'All' | 'Abnormal' | 'Normal'>('All');
+  const [vitalsPeriod, setVitalsPeriod] = useState('Present');
+  const [vitalsFilter, setVitalsFilter] = useState('All');
 
   // Lab Modal state
-  const [labPeriod, setLabPeriod] = useState<'Previous' | 'Present'>('Present');
+  const [labPeriod, setLabPeriod] = useState('Present');
   const [labSearch, setLabSearch] = useState('');
-  const [labFilter, setLabFilter] = useState<'All' | 'Abnormal' | 'Normal'>('All');
+  const [labFilter, setLabFilter] = useState('All');
 
   // Prescription Modal state
-  const [rxPeriod, setRxPeriod] = useState<'Previous' | 'Present'>('Present');
+  const [rxPeriod, setRxPeriod] = useState('Present');
 
   // Alerts state (seeded per patient)
-  const [alerts, setAlerts] = useState<EmrAlertItem[]>(profile.alerts);
-  const [alertFilter, setAlertFilter] = useState<'All' | 'Critical' | 'Warning' | 'Info'>('All');
+  const [alerts, setAlerts] = useState(profile.alerts);
+  const [alertFilter, setAlertFilter] = useState('All');
   const [newAlert, setNewAlert] = useState('');
   const [showAlertInput, setShowAlertInput] = useState(false);
 
   // Messenger state (seeded per patient)
-  const [messages, setMessages] = useState<{ sender: string; text: string; time: string }[]>([
+  const [messages, setMessages] = useState([
     profile.initialMessage,
   ]);
   const [msgInput, setMsgInput] = useState('');
@@ -128,7 +113,7 @@ export const PatientEMRPage: React.FC<PatientEMRPageProps> = ({
         modality: '64-Slice CT',
         summary: 'No acute intracranial bleed',
         impression: 'Ventricular system & basal cisterns normal; no midline shift.',
-        status: 'Normal' as const,
+        status: 'Normal',
         flag: 'Normal',
         time: '10:32 AM',
       },
@@ -137,7 +122,7 @@ export const PatientEMRPage: React.FC<PatientEMRPageProps> = ({
         modality: 'Digital X-Ray',
         summary: 'Clear lung fields',
         impression: 'No pneumothorax, hemothorax, or acute rib fracture.',
-        status: 'Normal' as const,
+        status: 'Normal',
         flag: 'Normal',
         time: '10:34 AM',
       },
@@ -146,7 +131,7 @@ export const PatientEMRPage: React.FC<PatientEMRPageProps> = ({
         modality: '1.5T MRI',
         summary: 'Alignment preserved',
         impression: 'No acute cord compression or ligamentous disruption.',
-        status: 'Normal' as const,
+        status: 'Normal',
         flag: 'Normal',
         time: '10:36 AM',
       },
@@ -155,7 +140,7 @@ export const PatientEMRPage: React.FC<PatientEMRPageProps> = ({
         modality: 'Bedside USG',
         summary: 'Negative for free fluid',
         impression: 'No intraperitoneal or pericardial free fluid detected.',
-        status: 'Normal' as const,
+        status: 'Normal',
         flag: 'Normal',
         time: '10:38 AM',
       },
@@ -190,7 +175,7 @@ export const PatientEMRPage: React.FC<PatientEMRPageProps> = ({
     return alerts.filter((a) => alertFilter === 'All' || a.level === alertFilter);
   }, [alerts, alertFilter]);
 
-  const handleAddAlert = (e: React.FormEvent) => {
+  const handleAddAlert = (e) => {
     e.preventDefault();
     if (!newAlert.trim()) return;
     setAlerts((prev) => [
@@ -208,7 +193,7 @@ export const PatientEMRPage: React.FC<PatientEMRPageProps> = ({
     setShowAlertInput(false);
   };
 
-  const handleSendMessage = (e: React.FormEvent) => {
+  const handleSendMessage = (e) => {
     e.preventDefault();
     if (!msgInput.trim()) return;
     setMessages((prev) => [
@@ -900,7 +885,7 @@ export const PatientEMRPage: React.FC<PatientEMRPageProps> = ({
                         key: 'Normal',
                         label: `Normal (${profile.vitalsParams.filter((x) => x.status === 'Normal').length})`,
                       },
-                    ] as const
+                    ]
                   ).map((f) => (
                     <button
                       key={f.key}
@@ -1102,7 +1087,7 @@ export const PatientEMRPage: React.FC<PatientEMRPageProps> = ({
                       key: 'Normal',
                       label: `Normal (${profile.labParams.filter((x) => x.status === 'Normal').length})`,
                     },
-                  ] as const
+                  ]
                 ).map((f) => (
                   <button
                     key={f.key}
@@ -1509,7 +1494,7 @@ export const PatientEMRPage: React.FC<PatientEMRPageProps> = ({
                   { key: 'Critical', label: `Critical (${criticalCount})` },
                   { key: 'Warning', label: `Warning (${warningCount})` },
                   { key: 'Info', label: `Info (${infoCount})` },
-                ] as const
+                ]
               ).map((tab) => (
                 <button
                   key={tab.key}
@@ -1747,7 +1732,7 @@ export const PatientEMRPage: React.FC<PatientEMRPageProps> = ({
                         key: 'Normal',
                         label: `Normal (${allScanStudies.filter((x) => x.status === 'Normal').length})`,
                       },
-                    ] as const
+                    ]
                   ).map((f) => (
                     <button
                       key={f.key}

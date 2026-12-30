@@ -12,14 +12,9 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import type { NavPage } from '../types/hospital';
 
-interface NavbarProps {
-  activePage: NavPage;
-  onNavigate: (page: NavPage) => void;
-}
 
-const NAV_ITEMS: { id: NavPage; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+const NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutGrid },
   { id: 'er-triage', label: 'ER / Triage', icon: Siren },
   { id: 'patients', label: 'Patients', icon: Users },
@@ -50,10 +45,10 @@ const NOTIFICATIONS = [
   },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate }) => {
+export const Navbar = ({ activePage, onNavigate }) => {
   const [showNotifs, setShowNotifs] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
-  const [dutyStatus, setDutyStatus] = useState<'On Duty' | 'In OT' | 'On Break'>('On Duty');
+  const [dutyStatus, setDutyStatus] = useState('On Duty');
   const [isScrolled, setIsScrolled] = useState(false);
 
   const currentHour = new Date().getHours();
@@ -175,7 +170,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate }) => {
                       Duty Status
                     </div>
                     <div className="grid grid-cols-3 gap-1">
-                      {(['On Duty', 'In OT', 'On Break'] as const).map((st) => (
+                      {['On Duty', 'In OT', 'On Break'].map((st) => (
                         <button
                           key={st}
                           type="button"

@@ -1,15 +1,7 @@
 import React from 'react';
 import { X } from 'lucide-react';
 
-interface ModalProps {
-  open: boolean;
-  onClose: () => void;
-  title: string;
-  subtitle?: string;
-  children: React.ReactNode;
-}
-
-export const Modal: React.FC<ModalProps> = ({ open, onClose, title, subtitle, children }) => {
+export const Modal = ({ open, onClose, title, subtitle, children }) => {
   if (!open) return null;
 
   return (

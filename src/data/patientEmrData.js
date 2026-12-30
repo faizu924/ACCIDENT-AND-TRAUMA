@@ -1,75 +1,11 @@
-import type { PatientRecord } from '../types/hospital';
 
-export interface VitalParam {
-  name: string;
-  value: string;
-  prevValue: string;
-  unit: string;
-  ref: string;
-  status: 'Normal' | 'Abnormal';
-  flag: string;
-}
 
-export interface LabParam {
-  name: string;
-  value: string;
-  prevValue: string;
-  unit: string;
-  ref: string;
-  status: 'Normal' | 'Abnormal';
-  flag: string;
-}
 
-export interface RxItem {
-  sno: number;
-  med: string;
-  sub: string;
-  dosage: string;
-  freq: string;
-  freqSub: string;
-  duration: string;
-  instructions: string;
-}
 
-export interface RadStudy {
-  name: string;
-  modality: string;
-  summary: string;
-  impression: string;
-  status: 'Normal' | 'Abnormal';
-  flag: string;
-  time: string;
-}
 
-export interface EmrAlertItem {
-  id: string;
-  title: string;
-  level: 'Critical' | 'Warning' | 'Info';
-  badge: string;
-  desc: string;
-  acknowledged: boolean;
-}
 
-export interface PatientEMRProfile {
-  bp: string;
-  pulse: string;
-  weight: string;
-  temp: string;
-  bmi: string;
-  spo2: string;
-  vitalsParams: VitalParam[];
-  labPanelTitle: string;
-  labParams: LabParam[];
-  rxId: string;
-  prescriptions: RxItem[];
-  radiologyStudies: RadStudy[];
-  alerts: EmrAlertItem[];
-  visitEvents: { title: string; desc: string; date: string }[];
-  nextAppointment: { date: string; detail: string; badge: string };
-  initialMessage: { sender: string; text: string; time: string };
-}
 
-export function getPatientEMRProfile(patient: PatientRecord): PatientEMRProfile {
+export function getPatientEMRProfile(patient) {
   const key = patient.name.toLowerCase();
 
   if (key.includes('arun')) {

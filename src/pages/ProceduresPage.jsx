@@ -20,13 +20,7 @@ import { Modal } from '../components/Modal';
 import { StatusPill } from '../components/StatusPill';
 import { INITIAL_OT_STATUS } from '../data/mockData';
 import { getLast7DayLabels } from '../utils/dateHelpers';
-import type { EmergencySurgeryItem, PatientRecord } from '../types/hospital';
 
-interface ProceduresPageProps {
-  procedures: EmergencySurgeryItem[];
-  onAddProcedure: (proc: EmergencySurgeryItem) => void;
-  onOpenPatient: (nameOrId: string, fallback?: Partial<PatientRecord>) => void;
-}
 
 const AVATAR_TONES = [
   'bg-[#e0f2fe] text-[#0284c7]',
@@ -54,7 +48,7 @@ const TOP_PROCEDURES = [
   { name: 'Others', count: 8, pct: 22, bar: 'from-rose-300 to-pink-400' },
 ];
 
-export const ProceduresPage: React.FC<ProceduresPageProps> = ({
+export const ProceduresPage = ({
   procedures,
   onAddProcedure,
   onOpenPatient,
@@ -62,7 +56,7 @@ export const ProceduresPage: React.FC<ProceduresPageProps> = ({
   const [search, setSearch] = useState('');
   const [showScheduleModal, setShowScheduleModal] = useState(false);
   const [showPostOpModal, setShowPostOpModal] = useState(false);
-  const [postOpFilter, setPostOpFilter] = useState<'All' | 'Recovery' | 'Observation' | 'Discharged'>('All');
+  const [postOpFilter, setPostOpFilter] = useState('All');
 
   const [newPatient, setNewPatient] = useState('');
   const [newProc, setNewProc] = useState('ORIF – Femur');
@@ -89,10 +83,10 @@ export const ProceduresPage: React.FC<ProceduresPageProps> = ({
   const otInUse = INITIAL_OT_STATUS.filter((o) => o.status === 'In Use').length;
   const otScheduled = INITIAL_OT_STATUS.filter((o) => o.status === 'Scheduled').length;
   const otUtilPct = Math.round(((otInUse + otScheduled) / INITIAL_OT_STATUS.length) * 100);
-  const [hoveredTrendDay, setHoveredTrendDay] = useState<string | null>(null);
-  const [procFilterModal, setProcFilterModal] = useState<{ title: string; list: EmergencySurgeryItem[] } | null>(null);
+  const [hoveredTrendDay, setHoveredTrendDay] = useState(null);
+  const [procFilterModal, setProcFilterModal] = useState(null);
 
-  const handleSchedule = (e: React.FormEvent) => {
+  const handleSchedule = (e) => {
     e.preventDefault();
     if (!newPatient.trim()) return;
     onAddProcedure({
@@ -652,7 +646,7 @@ export const ProceduresPage: React.FC<ProceduresPageProps> = ({
       >
         <div className="space-y-3 text-xs">
           <div className="flex flex-wrap gap-1.5">
-            {(['All', 'Recovery', 'Observation', 'Discharged'] as const).map((tab) => (
+            {['All', 'Recovery', 'Observation', 'Discharged'].map((tab) => (
               <button
                 key={tab}
                 type="button"

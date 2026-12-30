@@ -37,11 +37,11 @@ const MONTHLY_TREND = [
   { month: 'Dec', adm: 310, proc: 220, rev: 29 },
 ];
 
-export const ReportsPage: React.FC = () => {
+export const ReportsPage = () => {
   const [dateRange, setDateRange] = useState('Dec 15, 2026 – Dec 21, 2026');
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
-  const [hoveredFlowIdx, setHoveredFlowIdx] = useState<number | null>(null);
-  const [hoveredMonthIdx, setHoveredMonthIdx] = useState<number | null>(null);
+  const [activeCategory, setActiveCategory] = useState(null);
+  const [hoveredFlowIdx, setHoveredFlowIdx] = useState(null);
+  const [hoveredMonthIdx, setHoveredMonthIdx] = useState(null);
 
   const handleExport = () => {
     const csv = [
@@ -61,7 +61,7 @@ export const ReportsPage: React.FC = () => {
     URL.revokeObjectURL(url);
   };
 
-  const toFlowPoints = (vals: number[]) =>
+  const toFlowPoints = (vals) =>
     vals
       .map((v, idx) => {
         const x = 44 + idx * 56;

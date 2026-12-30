@@ -1,18 +1,9 @@
 import React, { useState } from 'react';
 import { FlipHorizontal, Grid2X2, RotateCcw, RotateCw, Square, ZoomIn, ZoomOut } from 'lucide-react';
 
-export type ScanKind = 'femur-xray' | 'chest-xray' | 'ct-head' | 'mri-spine' | 'usg-fast';
 
-interface ScanImageViewerProps {
-  kind: ScanKind;
-  patientId: string;
-  patientName: string;
-  studyTitle: string;
-  modality: string;
-  time: string;
-}
 
-export function inferScanKind(title: string, index: number): ScanKind {
+export function inferScanKind(title, index) {
   const t = title.toLowerCase();
   if (t.includes('femur') || t.includes('tibia') || t.includes('wrist') || t.includes('limb')) {
     return 'femur-xray';
@@ -21,11 +12,11 @@ export function inferScanKind(title: string, index: number): ScanKind {
   if (t.includes('ct') || t.includes('head') || t.includes('brain')) return 'ct-head';
   if (t.includes('mri') || t.includes('spine')) return 'mri-spine';
   if (t.includes('usg') || t.includes('fast') || t.includes('ultrasound')) return 'usg-fast';
-  const fallbacks: ScanKind[] = ['femur-xray', 'chest-xray', 'ct-head', 'mri-spine', 'usg-fast'];
+  const fallbacks = ['femur-xray', 'chest-xray', 'ct-head', 'mri-spine', 'usg-fast'];
   return fallbacks[index % fallbacks.length];
 }
 
-export const ScanSvgGraphic: React.FC<{ kind: ScanKind; viewLabel?: string }> = ({
+export const ScanSvgGraphic = ({
   kind,
   viewLabel,
 }) => {
@@ -128,7 +119,7 @@ export const ScanSvgGraphic: React.FC<{ kind: ScanKind; viewLabel?: string }> = 
   );
 };
 
-export const ScanImageViewer: React.FC<ScanImageViewerProps> = ({
+export const ScanImageViewer = ({
   kind,
   patientId,
   patientName,

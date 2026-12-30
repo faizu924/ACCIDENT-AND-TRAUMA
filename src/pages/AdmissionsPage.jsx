@@ -21,13 +21,7 @@ import { Modal } from '../components/Modal';
 import { StatusPill } from '../components/StatusPill';
 import { WARD_BED_STATUS } from '../data/mockData';
 import { getLast7DayLabels } from '../utils/dateHelpers';
-import type { AdmissionRecord, PatientRecord } from '../types/hospital';
 
-interface AdmissionsPageProps {
-  admissions: AdmissionRecord[];
-  onAddAdmission: (record: AdmissionRecord) => void;
-  onOpenPatient: (nameOrId: string, fallback?: Partial<PatientRecord>) => void;
-}
 
 const AVATAR_TONES = [
   'bg-[#e0f2fe] text-[#0284c7]',
@@ -48,15 +42,15 @@ const ADMISSION_TRENDS = [
   { day: LAST_7_ADM[6], adm: 12, dis: 9 },
 ];
 
-export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
+export const AdmissionsPage = ({
   admissions,
   onAddAdmission,
   onOpenPatient,
 }) => {
   const [search, setSearch] = useState('');
   const [showModal, setShowModal] = useState(false);
-  const [detailModal, setDetailModal] = useState<null | 'wards' | 'discharges'>(null);
-  const [selectedWard, setSelectedWard] = useState<string | null>(null);
+  const [detailModal, setDetailModal] = useState(null);
+  const [selectedWard, setSelectedWard] = useState(null);
 
   const [newName, setNewName] = useState('');
   const [newDept, setNewDept] = useState('General Medicine');
@@ -78,9 +72,9 @@ export const AdmissionsPage: React.FC<AdmissionsPageProps> = ({
   const availableWardBeds = totalWardBeds - occupiedWardBeds;
   const occupancyPct = totalWardBeds ? Math.round((occupiedWardBeds / totalWardBeds) * 100) : 0;
   const occArc = (occupancyPct / 100) * 238.76;
-  const [hoveredAdmDay, setHoveredAdmDay] = useState<number | null>(null);
+  const [hoveredAdmDay, setHoveredAdmDay] = useState(null);
 
-  const handleCreate = (e: React.FormEvent) => {
+  const handleCreate = (e) => {
     e.preventDefault();
     if (!newName.trim()) return;
     onAddAdmission({

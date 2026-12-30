@@ -1,8 +1,7 @@
 import React from 'react';
-import type { TriagePriority } from '../types/hospital';
 
-export const PriorityPill: React.FC<{ priority: TriagePriority }> = ({ priority }) => {
-  const styles: Record<TriagePriority, string> = {
+export const PriorityPill = ({ priority }) => {
+  const styles = {
     P1: 'bg-[#ffe4e8] text-[#e11d48]',
     P2: 'bg-[#fef3c7] text-[#b45309]',
     P3: 'bg-[#dcfce7] text-[#15803d]',
@@ -17,10 +16,7 @@ export const PriorityPill: React.FC<{ priority: TriagePriority }> = ({ priority 
   );
 };
 
-export const StatusPill: React.FC<{ status: string; withDot?: boolean }> = ({
-  status,
-  withDot = false,
-}) => {
+export const StatusPill = ({ status, withDot = false }) => {
   const normalized = status.toLowerCase();
 
   let style = 'bg-slate-100 text-slate-600';

@@ -20,13 +20,7 @@ import {
 } from 'lucide-react';
 import { Modal } from '../components/Modal';
 import { StatusPill } from '../components/StatusPill';
-import type { PatientRecord } from '../types/hospital';
 
-interface PatientsPageProps {
-  patients: PatientRecord[];
-  onAddPatient: (patient: PatientRecord) => void;
-  onOpenPatient: (nameOrId: string, fallback?: Partial<PatientRecord>) => void;
-}
 
 const AVATAR_TONES = [
   'bg-[#e0f2fe] text-[#0284c7]',
@@ -36,22 +30,22 @@ const AVATAR_TONES = [
   'bg-[#fef3c7] text-[#b45309]',
 ];
 
-export const PatientsPage: React.FC<PatientsPageProps> = ({
+export const PatientsPage = ({
   patients,
   onAddPatient,
   onOpenPatient,
 }) => {
   const [search, setSearch] = useState('');
-  const [visitFilter, setVisitFilter] = useState<'ALL' | 'OPD' | 'IPD' | 'ER'>('ALL');
-  const [selectedId, setSelectedId] = useState<string>(patients[0]?.id ?? '');
-  const [modalMode, setModalMode] = useState<null | 'add' | 'profile' | 'action'>(null);
+  const [visitFilter, setVisitFilter] = useState('ALL');
+  const [selectedId, setSelectedId] = useState(patients[0]?.id ?? '');
+  const [modalMode, setModalMode] = useState(null);
   const [actionTitle, setActionTitle] = useState('');
 
   const [newName, setNewName] = useState('');
   const [newAge, setNewAge] = useState('32');
-  const [newSex, setNewSex] = useState<'M' | 'F'>('M');
+  const [newSex, setNewSex] = useState('M');
   const [newDept, setNewDept] = useState('Trauma Care');
-  const [newVisitType, setNewVisitType] = useState<'ER' | 'OPD' | 'IPD'>('ER');
+  const [newVisitType, setNewVisitType] = useState('ER');
   const [newPhone, setNewPhone] = useState('+91 98765 00000');
 
   const filteredPatients = useMemo(() => {
@@ -119,11 +113,11 @@ export const PatientsPage: React.FC<PatientsPageProps> = ({
     },
   ];
 
-  const handleAddSubmit = (e: React.FormEvent) => {
+  const handleAddSubmit = (e) => {
     e.preventDefault();
     if (!newName.trim()) return;
     const nextId = `BLH${10456 + patients.length}`;
-    const created: PatientRecord = {
+    const created = {
       id: nextId,
       name: newName.trim(),
       age: Number(newAge) || 30,
@@ -256,7 +250,7 @@ export const PatientsPage: React.FC<PatientsPageProps> = ({
                   { key: 'OPD', label: `OPD (${opdCount})` },
                   { key: 'IPD', label: `IPD (${ipdCount})` },
                   { key: 'ER', label: `ER (${erCount})` },
-                ] as const
+                ]
               ).map((tab) => {
                 const active = visitFilter === tab.key;
                 return (
@@ -540,7 +534,7 @@ export const PatientsPage: React.FC<PatientsPageProps> = ({
               <label className="mb-1 block text-xs font-bold text-slate-700">Sex</label>
               <select
                 value={newSex}
-                onChange={(e) => setNewSex(e.target.value as 'M' | 'F')}
+                onChange={(e) => setNewSex(e.target.value)}
                 className="w-full rounded-xl border border-slate-200 px-3 py-2 focus:border-sky-400 focus:outline-none"
               >
                 <option value="M">Male</option>
@@ -551,7 +545,7 @@ export const PatientsPage: React.FC<PatientsPageProps> = ({
               <label className="mb-1 block text-xs font-bold text-slate-700">Visit Type</label>
               <select
                 value={newVisitType}
-                onChange={(e) => setNewVisitType(e.target.value as 'ER' | 'OPD' | 'IPD')}
+                onChange={(e) => setNewVisitType(e.target.value)}
                 className="w-full rounded-xl border border-slate-200 px-3 py-2 focus:border-sky-400 focus:outline-none"
               >
                 <option value="ER">ER</option>

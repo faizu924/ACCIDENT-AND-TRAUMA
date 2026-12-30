@@ -20,13 +20,7 @@ import { Modal } from '../components/Modal';
 import { StatusPill } from '../components/StatusPill';
 import { INITIAL_INVESTIGATION_SCHEDULE } from '../data/mockData';
 import { getLast7DayLabels } from '../utils/dateHelpers';
-import type { InvestigationOrder, PatientRecord } from '../types/hospital';
 
-interface InvestigationsPageProps {
-  orders: InvestigationOrder[];
-  onAddOrder: (order: InvestigationOrder) => void;
-  onOpenPatient: (nameOrId: string, fallback?: Partial<PatientRecord>) => void;
-}
 
 const AVATAR_COLORS = [
   'bg-[#e0f2fe] text-[#0284c7]',
@@ -40,7 +34,7 @@ const TAT_DAYS = getLast7DayLabels();
 const IMAGING_TAT = [50, 40, 35, 44, 40, 47, 43];
 const LAB_TAT = [20, 22, 16, 20, 16, 16, 18];
 
-export const InvestigationsPage: React.FC<InvestigationsPageProps> = ({
+export const InvestigationsPage = ({
   orders,
   onAddOrder,
   onOpenPatient,
@@ -48,7 +42,7 @@ export const InvestigationsPage: React.FC<InvestigationsPageProps> = ({
   const [search, setSearch] = useState('');
   const [deptFilter, setDeptFilter] = useState('All Departments');
   const [statusFilter, setStatusFilter] = useState('All Status');
-  const [selectedOrder, setSelectedOrder] = useState<InvestigationOrder | null>(null);
+  const [selectedOrder, setSelectedOrder] = useState(null);
   const [showNewModal, setShowNewModal] = useState(false);
   const [showModalityModal, setShowModalityModal] = useState(false);
 
@@ -84,7 +78,7 @@ export const InvestigationsPage: React.FC<InvestigationsPageProps> = ({
   const compArc = (compPct / 100) * donutCirc;
   const progArc = (progPct / 100) * donutCirc;
   const pendArc = (pendPct / 100) * donutCirc;
-  const [hoveredTatIdx, setHoveredTatIdx] = useState<number | null>(null);
+  const [hoveredTatIdx, setHoveredTatIdx] = useState(null);
 
   const kpis = [
     {
@@ -129,7 +123,7 @@ export const InvestigationsPage: React.FC<InvestigationsPageProps> = ({
     },
   ];
 
-  const handleCreateOrder = (e: React.FormEvent) => {
+  const handleCreateOrder = (e) => {
     e.preventDefault();
     if (!newPatient.trim()) return;
     onAddOrder({
@@ -148,7 +142,7 @@ export const InvestigationsPage: React.FC<InvestigationsPageProps> = ({
     setShowNewModal(false);
   };
 
-  const toSvgPoints = (values: number[]) =>
+  const toSvgPoints = (values) =>
     values
       .map((val, idx) => {
         const x = 42 + idx * 66;

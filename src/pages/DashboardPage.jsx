@@ -17,21 +17,7 @@ import {
 } from 'lucide-react';
 import { PriorityPill, StatusPill } from '../components/StatusPill';
 import { Modal } from '../components/Modal';
-import type {
-  BedAreaStatus,
-  EmergencySurgeryItem,
-  ERQueueItem,
-  NavPage,
-  PatientRecord,
-} from '../types/hospital';
 
-interface DashboardPageProps {
-  erQueue: ERQueueItem[];
-  bedAreas: BedAreaStatus[];
-  surgeries: EmergencySurgeryItem[];
-  onNavigate: (page: NavPage) => void;
-  onOpenPatient: (nameOrId: string, fallback?: Partial<PatientRecord>) => void;
-}
 
 const RECENT_ACTIVITIES = [
   {
@@ -68,7 +54,7 @@ const RECENT_ACTIVITIES = [
   },
 ];
 
-export const DashboardPage: React.FC<DashboardPageProps> = ({
+export const DashboardPage = ({
   erQueue,
   bedAreas,
   surgeries,
@@ -82,7 +68,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   const [selectedDate, setSelectedDate] = useState(() =>
     new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
   );
-  const [kpiModal, setKpiModal] = useState<{ title: string; items: { label: string; detail: string; badge: string }[] } | null>(null);
+  const [kpiModal, setKpiModal] = useState(null);
 
   useEffect(() => {
     const timer = setInterval(() => setNow(new Date()), 1000);

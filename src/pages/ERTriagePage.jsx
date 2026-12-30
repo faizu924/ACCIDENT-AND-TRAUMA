@@ -18,16 +18,9 @@ import {
 } from 'lucide-react';
 import { Modal } from '../components/Modal';
 import { PriorityPill, StatusPill } from '../components/StatusPill';
-import type { ERQueueItem, NavPage, PatientRecord, TriagePriority } from '../types/hospital';
 
-interface ERTriagePageProps {
-  erQueue: ERQueueItem[];
-  onAddERPatient: (patient: ERQueueItem) => void;
-  onNavigate: (page: NavPage) => void;
-  onOpenPatient: (nameOrId: string, fallback?: Partial<PatientRecord>) => void;
-}
 
-export const ERTriagePage: React.FC<ERTriagePageProps> = ({
+export const ERTriagePage = ({
   erQueue,
   onAddERPatient,
   onNavigate,
@@ -40,13 +33,13 @@ export const ERTriagePage: React.FC<ERTriagePageProps> = ({
     const timer = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
-  const [modalMode, setModalMode] = useState<null | 'register' | 'triage' | 'kpi'>(null);
-  const [kpiDetail, setKpiDetail] = useState<{ title: string; items: { label: string; detail: string; badge: string }[] } | null>(null);
+  const [modalMode, setModalMode] = useState(null);
+  const [kpiDetail, setKpiDetail] = useState(null);
 
   const [newName, setNewName] = useState('');
   const [newAge, setNewAge] = useState('30');
-  const [newSex, setNewSex] = useState<'M' | 'F'>('M');
-  const [newPriority, setNewPriority] = useState<TriagePriority>('P2');
+  const [newSex, setNewSex] = useState('M');
+  const [newPriority, setNewPriority] = useState('P2');
   const [newCondition, setNewCondition] = useState('');
 
   const p1Count = erQueue.filter((q) => q.priority === 'P1').length;
@@ -65,7 +58,7 @@ export const ERTriagePage: React.FC<ERTriagePageProps> = ({
   const p1Arc = (p1Pct / 100) * halfCirc;
   const p2Arc = (p2Pct / 100) * halfCirc;
   const p3Arc = (p3Pct / 100) * halfCirc;
-  const [hoveredTriage, setHoveredTriage] = useState<string | null>(null);
+  const [hoveredTriage, setHoveredTriage] = useState(null);
 
   const kpis = [
     {
@@ -118,7 +111,7 @@ export const ERTriagePage: React.FC<ERTriagePageProps> = ({
     },
   ];
 
-  const handleRegisterSubmit = (e: React.FormEvent) => {
+  const handleRegisterSubmit = (e) => {
     e.preventDefault();
     if (!newName.trim() || !newCondition.trim()) return;
     const nextNum = 1024 + erQueue.length;
@@ -580,7 +573,7 @@ export const ERTriagePage: React.FC<ERTriagePageProps> = ({
               <label className="mb-1 block text-xs font-bold text-slate-700">Sex</label>
               <select
                 value={newSex}
-                onChange={(e) => setNewSex(e.target.value as 'M' | 'F')}
+                onChange={(e) => setNewSex(e.target.value)}
                 className="w-full rounded-xl border border-slate-200 px-3 py-2 focus:border-sky-400 focus:outline-none"
               >
                 <option value="M">Male</option>
@@ -591,7 +584,7 @@ export const ERTriagePage: React.FC<ERTriagePageProps> = ({
               <label className="mb-1 block text-xs font-bold text-slate-700">Triage</label>
               <select
                 value={newPriority}
-                onChange={(e) => setNewPriority(e.target.value as TriagePriority)}
+                onChange={(e) => setNewPriority(e.target.value)}
                 className="w-full rounded-xl border border-slate-200 px-3 py-2 focus:border-sky-400 focus:outline-none"
               >
                 <option value="P1">P1 – Critical</option>
