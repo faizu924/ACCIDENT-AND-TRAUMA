@@ -18,6 +18,8 @@
 }
 
 .kpi-soft {
+  background: #ffffff !important;
+  border-color: #eef2f7 !important;
   border-radius: 1rem;
   border-width: 1px;
   border-style: solid;

@@ -7,6 +7,7 @@ import {
   FlaskConical,
   LayoutGrid,
   LogOut,
+  Menu,
   Scissors,
   Siren,
   Users,
@@ -48,6 +49,7 @@ const NOTIFICATIONS = [
 export const Navbar = ({ activePage, onNavigate }) => {
   const [showNotifs, setShowNotifs] = useState(false);
   const [showProfile, setShowProfile] = useState(false);
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [dutyStatus, setDutyStatus] = useState('On Duty');
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -100,11 +102,11 @@ export const Navbar = ({ activePage, onNavigate }) => {
           />
         </button>
 
-        {/* Top Navigation Tabs (shown when at top of page) */}
+        {/* Top Navigation Tabs (shown when at top of page on desktop) */}
         {!isScrolled && (
           <nav
             aria-label="Primary Navigation"
-            className="order-3 flex w-full items-center gap-1 overflow-x-auto py-0.5 xl:order-2 xl:w-auto"
+            className="order-3 hidden w-full items-center gap-1 overflow-x-auto py-0.5 xl:order-2 xl:flex xl:w-auto"
           >
             {renderNavLinks()}
           </nav>
@@ -270,8 +272,55 @@ export const Navbar = ({ activePage, onNavigate }) => {
           >
             <LogOut className="h-4 w-4" />
           </button>
+
+          {/* Mobile Hamburger Menu Button */}
+          <button
+            type="button"
+            onClick={() => {
+              setShowMobileMenu((v) => !v);
+              setShowNotifs(false);
+              setShowProfile(false);
+            }}
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 xl:hidden"
+            aria-label="Toggle navigation menu"
+            aria-expanded={showMobileMenu}
+          >
+            {showMobileMenu ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
       </div>
+
+      {/* Mobile Navigation Drawer */}
+      {showMobileMenu && (
+        <nav
+          aria-label="Mobile Navigation"
+          className="border-t border-slate-100 bg-white px-4 py-2.5 xl:hidden"
+        >
+          <div className="flex flex-col gap-1">
+            {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
+              const isActive = activePage === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => {
+                    onNavigate(id);
+                    setShowMobileMenu(false);
+                  }}
+                  className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-sm ${
+                    isActive
+                      ? 'bg-sky-50 font-bold text-sky-600 ring-1 ring-sky-100'
+                      : 'font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                  }`}
+                >
+                  <Icon className={`h-4 w-4 ${isActive ? 'text-sky-500' : 'text-slate-400'}`} />
+                  <span>{label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+      )}
     </header>
 
       {/* Bottom Floating Pages Dock (responsive for mobile, tablet & desktop) */}
