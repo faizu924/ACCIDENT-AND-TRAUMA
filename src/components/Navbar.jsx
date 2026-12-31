@@ -323,11 +323,11 @@ export const Navbar = ({ activePage, onNavigate }) => {
       )}
     </header>
 
-      {/* Bottom Floating Pages Dock (responsive for mobile, tablet & desktop) */}
+      {/* Bottom Floating Pages Dock (desktop only, hidden in mobile view) */}
       {isScrolled && (
         <nav
           aria-label="Floating Page Navigation"
-          className="fixed inset-x-2 bottom-3 z-40 mx-auto flex max-w-[1392px] items-center gap-1 overflow-x-auto rounded-2xl border border-slate-200/90 bg-white/95 px-2.5 py-1.5 shadow-lg backdrop-blur-md sm:inset-x-6 sm:bottom-4 sm:flex-wrap sm:justify-center sm:gap-1.5 sm:px-4 sm:py-2"
+          className="fixed inset-x-2 bottom-3 z-40 mx-auto hidden max-w-[1392px] items-center gap-1 overflow-x-auto rounded-2xl border border-slate-200/90 bg-white/95 px-2.5 py-1.5 shadow-lg backdrop-blur-md sm:inset-x-6 sm:bottom-4 sm:flex-wrap sm:justify-center sm:gap-1.5 sm:px-4 sm:py-2 xl:flex"
         >
           {renderNavLinks()}
         </nav>
