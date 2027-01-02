@@ -88,18 +88,21 @@ export const Navbar = ({ activePage, onNavigate }) => {
   return (
     <>
       <header className="relative z-40 border-b border-slate-100 bg-white">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-4 py-2.5 sm:gap-3 sm:px-6">
         {/* Brand */}
         <button
           type="button"
           onClick={() => onNavigate('dashboard')}
-          className="flex items-center text-left focus:outline-none"
+          className="flex min-w-0 flex-col items-start text-left focus:outline-none"
         >
           <img
             src="/bloomlife-logo.png"
             alt="BloomLife Hospital"
-            className="h-9 w-auto object-contain"
+            className="h-7 w-auto object-contain sm:h-9"
           />
+          <span className="mt-0.5 truncate text-[10px] font-bold tracking-wider text-slate-600 uppercase sm:text-[11px]">
+            ACCIDENT AND TRAUMA Dashboard
+          </span>
         </button>
 
         {/* Top Navigation Tabs (shown when at top of page on desktop) */}
@@ -113,7 +116,7 @@ export const Navbar = ({ activePage, onNavigate }) => {
         )}
 
         {/* Right Controls */}
-        <div className="order-2 flex items-center gap-2 xl:order-3">
+        <div className="order-2 flex shrink-0 items-center gap-1.5 sm:gap-2 xl:order-3">
           {/* User Profile */}
           <div className="relative">
             <button
@@ -138,7 +141,7 @@ export const Navbar = ({ activePage, onNavigate }) => {
             </button>
 
             {showProfile && (
-              <div className="fixed inset-x-4 top-16 z-50 rounded-2xl border border-slate-100 bg-white p-3.5 shadow-xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-64">
+              <div className="fixed inset-x-4 top-[72px] z-50 rounded-2xl border border-slate-100 bg-white p-3.5 shadow-xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-64">
                 <div className="flex items-start justify-between border-b border-slate-100 pb-2.5">
                   <div>
                     <div className="text-sm font-bold text-slate-900">Dr. Rajesh Menon</div>
